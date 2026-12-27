@@ -23,7 +23,7 @@
       token: '',
       gistId: '',
       filename: DEFAULT_FILENAME,
-      autoSync: false,
+      autoSync: true,
       lastSyncedAt: '',
       lastSyncedSummary: '',
     };

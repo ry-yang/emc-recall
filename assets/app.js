@@ -1167,6 +1167,9 @@
       <div class="box">
         <div class="box-title">A. GitHub 私有 Gist 一键双向云同步（推荐 · 免费零服务器）</div>
         <div style="display:grid;gap:8px;margin-top:4px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <a class="small" style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--brand);padding:5px 10px;border-radius:8px;background:var(--brand-soft);font-weight:600" href="https://github.com/settings/tokens/new?scopes=gist&description=EMC-Recall-v2-Sync" target="_blank" rel="noopener">🔑 一键前往 GitHub 生成 Token（已自动勾选 gist）</a>
+          </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <input type="password" id="sy-token" class="q-note-input" style="flex:1;min-width:190px" value="${esc(scfg.token)}" placeholder="粘贴 GitHub Token（仅需勾选 gist 权限）">
             <button class="small" id="sy-toggle-tok" type="button">显隐</button>
@@ -1184,12 +1187,11 @@
             <span class="muted" style="font-size:12px">${scfg.lastSyncedAt ? `上次同步：${esc(new Date(scfg.lastSyncedAt).toLocaleString('zh-CN'))}（${esc(scfg.lastSyncedSummary)}）` : '尚未云同步'}</span>
           </div>
           <details style="font-size:12.5px;color:var(--muted)">
-            <summary style="cursor:pointer;color:var(--brand)">如何 30 秒申请最小权限 Token？（仅存在本机浏览器）</summary>
+            <summary style="cursor:pointer;color:var(--brand)">如何 30 秒完成电脑与手机配对？（Token 仅存本机浏览器）</summary>
             <div style="padding-top:4px;line-height:1.65">
-              1. 打开 GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)<br>
-              2. 生成新 Token，权限<strong>仅勾选 <code>gist</code></strong> 即可，无需 repo 权限<br>
-              3. 复制到电脑和手机的本输入框，Gist ID 留空点「立即双向同步」会自动新建并双向绑定私有 Gist（<code>public: false</code>）。<br>
-              4. Token 只保存在独立键 <code>emc-recall-v2-sync-cfg</code>，不会进入公开代码、备份 JSON 或同步码。
+              1. 点上方「🔑 一键前往 GitHub 生成 Token」，滑到底点 <strong>Generate token</strong> 并复制。<br>
+              2. 粘贴到电脑和手机的本输入框（Gist ID 留空即可），点「立即双向同步」会自动绑定你已建好的私有 Gist（<code>public: false</code>）。<br>
+              3. 默认开启答题后 4 秒防抖自动同步；Token 仅存于本机 <code>emc-recall-v2-sync-cfg</code>，不会进入公开代码、备份 JSON 或同步码。
             </div>
           </details>
         </div>
