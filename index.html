@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>电磁兼容 · 背题复习网站 v2</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="课程导航">
+      <div class="brand">
+        <div class="brand-mark">EMC</div>
+        <div>
+          <div class="brand-title">电磁兼容背题复习</div>
+          <div class="brand-sub">13讲体系 · 101往年题全覆盖</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">复习模式</div>
+        <button class="nav-item" data-nav="dashboard"><span>🏠 总览与今日任务</span><span class="nav-badge" id="nb-due">0</span></button>
+        <button class="nav-item" data-nav="papers"><span>📜 往年题逐卷</span><span class="nav-badge">101</span></button>
+        <button class="nav-item" data-nav="slides"><span>📊 课件设问</span><span class="nav-badge">105</span></button>
+        <button class="nav-item" data-nav="audio"><span>🎧 老师课堂强调</span><span class="nav-badge">47</span></button>
+        <button class="nav-item" data-nav="cross"><span>🔗 跨讲专题</span><span class="nav-badge">12</span></button>
+        <button class="nav-item" data-nav="review"><span>🔁 错题与间隔复习</span><span class="nav-badge alert" id="nb-mistake">0</span></button>
+        <button class="nav-item" data-nav="exam"><span>📝 模拟考试(5+60+5)</span><span class="nav-badge">100</span></button>
+        <button class="nav-item" data-nav="coverage"><span>✅ 题源覆盖核查</span><span class="nav-badge ok">100%</span></button>
+      </div>
+
+      <div>
+        <div class="nav-group-label">按讲次学习（13 讲）</div>
+        <div id="sidebar-chapters"></div>
+      </div>
+
+      <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px">
+        <button class="small" id="btn-open-backup">☁️ 云同步与数据备份</button>
+        <div id="legacy-local-links" style="font-size:12px;color:var(--muted);padding:0 4px">
+          旧版留存：<a href="全课程题库.html">旧题库</a> · <a href="第1至3讲主动回忆-试用版.html">1-3讲试用版</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="展开目录">☰ 目录</button>
+        <div class="topbar-title" id="topbar-title">总览与今日任务</div>
+        <div class="topbar-actions">
+          <button class="small" id="btn-continue" title="继续上次学习">▶ 继续上次</button>
+          <button class="small" id="btn-theme" title="切换护眼主题">🎨 纸感</button>
+          <button class="small" id="btn-top-sync" title="跨设备云同步">☁️ 云同步</button>
+          <button class="small" id="btn-top-backup">💾 备份</button>
+        </div>
+      </header>
+
+      <main class="content" id="app"></main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="底部快捷导航">
+    <button data-nav="dashboard"><span>🏠</span><span>今日</span></button>
+    <button data-nav="chapter"><span>📚</span><span>章节</span></button>
+    <button data-nav="papers"><span>📜</span><span>真题</span></button>
+    <button data-nav="review"><span>🔁</span><span>错题</span></button>
+    <button data-nav="exam"><span>📝</span><span>模考</span></button>
+  </nav>
+
+  <dialog class="modal" id="backup-modal">
+    <div class="modal-head">
+      <h3>☁️ 跨设备云同步与数据备份中心</h3>
+      <button class="small" id="btn-close-backup">关闭 ×</button>
+    </div>
+    <div id="backup-modal-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 经典脚本按序加载，完美兼容 file:// 离线直开与本地 HTTP -->
+  <script src="data/bank.js"></script>
+  <script src="assets/math.js"></script>
+  <script src="assets/srs.js"></script>
+  <script src="assets/storage.js"></script>
+  <script src="assets/sync.js"></script>
+  <script src="assets/exam.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
